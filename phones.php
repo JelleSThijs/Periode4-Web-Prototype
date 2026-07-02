@@ -9,14 +9,7 @@ $sort  = $_GET['sort']  ?? 'popular';
 $brand = $_GET['b'] ?? '';
 $searchQuery = isset($_GET['q']) ? trim($_GET['q']) : '';
 
-// 1. FILTER BY BRAND (SERVER-SIDE)
-if (!empty($brand)) {
-    $phones = array_filter($phones, function($phone) use ($brand) {
-        return strtolower($phone->getBrand()) === $brand;
-    });
-}
-
-// 2. FILTER BY SEARCH TERM MATCH (SERVER-SIDE)
+// SEARCH TERM MATCH (SERVER-SIDE)
 if (!empty($searchQuery)) {
     $phones = array_filter($phones, function($phone) use ($searchQuery) {
         $nameMatch  = stripos($phone->getModel(), $searchQuery) !== false;
@@ -187,7 +180,7 @@ match ($sort) {
             <div class="col-lg-9">
                 <div class="d-flex justify-content-between align-items-center mb-4">
                     <h2 class="text-primary m-0">Alle Smartphones</h2>
-                    <select class="form-select w-auto border-0 shadow-sm" onchange="location = '?sort=' + this.value">
+                    <select id="sortSelect" class="form-select w-auto border-0 shadow-sm">
                         <option value="popular" <?= $sort === 'popular'    ? 'selected' : '' ?>>Populair</option>
                         <option value="price_asc" <?= $sort === 'price_asc'  ? 'selected' : '' ?>>Prijs laag - hoog</option>
                         <option value="price_desc" <?= $sort === 'price_desc' ? 'selected' : '' ?>>Prijs hoog - laag</option>
@@ -195,7 +188,7 @@ match ($sort) {
                     </select>
                 </div>
 
-                <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
+                <div id="phonesGrid" class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
                     <?php foreach ($phones as $phone): ?>
                         <?= $phone->renderSmall() ?>
                     <?php endforeach; ?>
@@ -288,7 +281,7 @@ match ($sort) {
             const priceMin = parseFloat(document.getElementById('priceMin').value) || 0;
             const priceMax = parseFloat(document.getElementById('priceMax').value) || Infinity;
 
-            document.querySelectorAll('.row.row-cols-1 .col[data-brand]').forEach(card => {
+            document.querySelectorAll('#phonesGrid .col[data-brand]').forEach(card => {
                 const brand = card.dataset.brand;
                 const price = parseFloat(card.dataset.price);
 
@@ -299,9 +292,16 @@ match ($sort) {
             });
         }
 
+        function updateSortQuery() {
+            const params = new URLSearchParams(window.location.search);
+            params.set('sort', document.getElementById('sortSelect').value);
+            window.location.search = params.toString();
+        }
+
         document.querySelectorAll('.brand-filter').forEach(cb => cb.addEventListener('change', applyFilters));
         document.getElementById('priceMin').addEventListener('input', applyFilters);
         document.getElementById('priceMax').addEventListener('input', applyFilters);
+        document.getElementById('sortSelect').addEventListener('change', updateSortQuery);
     </script>
 </body>
 
