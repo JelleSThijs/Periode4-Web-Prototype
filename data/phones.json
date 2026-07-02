@@ -6,7 +6,7 @@
         "description": "Met de krachtige A19 Pro-chip en vernieuwde Apple Intelligence.",
         "price": 49.0,
         "releaseDate": "2025-09-20",
-        "imagePath": "img/phones/iphone 17 pro.png",
+        "imagePath": "img/phones/iphone 17 pro.svg",
         "colors": ["Desert Titanium", "Natural Titanium", "White Titanium", "Black Titanium"]
     },
     {
@@ -26,7 +26,7 @@
         "description": "De puurste Android-ervaring met ongeëvenaarde nachtfotografie.",
         "price": 34.0,
         "releaseDate": "2025-10-15",
-        "imagePath": "img/phones/pixel 10.png",
+        "imagePath": "img/phones/pixel 10.webp",
         "colors": ["Obsidian", "Porcelain", "Wintergreen", "Peony"]
     },
     {
@@ -36,7 +36,7 @@
         "description": "Supersnel 150W laden en een vloeiend 120Hz display.",
         "price": 36.0,
         "releaseDate": "2026-01-25",
-        "imagePath": "img/phones/oneplus 15.png",
+        "imagePath": "img/phones/oneplus 15.avif",
         "colors": ["Black Eclipse", "Arctic Dawn", "Midnight Ocean"]
     },
     {

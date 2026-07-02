@@ -9,6 +9,11 @@ $sort        = $_GET['sort'] ?? 'popular';
 $brand       = $_GET['b'] ?? '';
 $searchQuery = $_GET['q'] ?? ''; // Fixed undefined variable error for header search form
 
+// Filter plans by provider/brand if specified in the URL string
+if (!empty($brand)) {
+    $plans = array_filter($plans, fn($plan) => strcasecmp($plan->getBrand(), $brand) === 0);
+}
+
 // Sort matching logic mapped to PhonePlan parameters
 match ($sort) {
     'price_asc'  => usort($plans, fn($a, $b) => $a->getPrice() <=> $b->getPrice()),
@@ -160,7 +165,7 @@ match ($sort) {
             <div class="col-lg-9">
                 <div class="d-flex justify-content-between align-items-center mb-4">
                     <h2 class="text-primary m-0">Alle Abonnementen</h2>
-                    <select id="sortSelect" class="form-select w-auto border-0 shadow-sm">
+                    <select class="form-select w-auto border-0 shadow-sm" onchange="location = '?sort=' + this.value + '<?= !empty($brand) ? '&b=' . urlencode($brand) : '' ?>'">
                         <option value="popular" <?= $sort === 'popular'    ? 'selected' : '' ?>>Populair</option>
                         <option value="price_asc" <?= $sort === 'price_asc'  ? 'selected' : '' ?>>Prijs laag - hoog</option>
                         <option value="price_desc" <?= $sort === 'price_desc' ? 'selected' : '' ?>>Prijs hoog - laag</option>
@@ -255,8 +260,6 @@ match ($sort) {
 
         document.documentElement.style.setProperty('--navbar-height', document.querySelector('.navbar').offsetHeight + 'px');
 
-        const sortSelect = document.getElementById('sortSelect');
-
         // --- Filtering Engine ---
         function applyFilters() {
             const checkedBrands = [...document.querySelectorAll('.brand-filter:checked')].map(cb => cb.value.toLowerCase());
@@ -275,16 +278,9 @@ match ($sort) {
             });
         }
 
-        function updateSortQuery() {
-            const params = new URLSearchParams(window.location.search);
-            params.set('sort', sortSelect.value);
-            window.location.search = params.toString();
-        }
-
         document.querySelectorAll('.brand-filter').forEach(cb => cb.addEventListener('change', applyFilters));
         document.getElementById('priceMin').addEventListener('input', applyFilters);
         document.getElementById('priceMax').addEventListener('input', applyFilters);
-        sortSelect.addEventListener('change', updateSortQuery);
     </script>
 </body>
 
