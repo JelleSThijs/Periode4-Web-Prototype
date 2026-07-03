@@ -145,6 +145,7 @@ class Phone
         $model       = $this->model;
         $description = $this->description;
         $price       = $this->price;
+        $priceLabel  = number_format($this->price, 2, ',', '.');
 
         // Custom style variable definition for light-gray styling upon selection
         $lightActiveStyles = 'style="--bs-btn-active-bg: #f8f9fa; --bs-btn-active-border-color: #adb5bd; --bs-btn-active-color: #000000;"';
@@ -168,7 +169,7 @@ class Phone
         <div class="container py-5" style="max-width: 1100px;">
             <h2 class="text-center fw-bold mb-5">Kies jouw apparaat</h2>
 
-            <form id="phoneSelectorForm" method="POST" action="classes/cart-add-phone.php">
+            <form id="phoneSelectorForm" method="POST" action="classes/cart-add-phone.php" data-base-price="' . $price . '" data-plan-surcharge="20">
                 <input type="hidden" name="phone_id" value="' . $id . '">
                 <div class="row g-5 align-items-center">
 
@@ -199,7 +200,7 @@ class Phone
                                         <input type="radio" class="btn-check" name="plan" id="planLos" value="los_toestel" autocomplete="off" checked>
                                         <label class="btn btn-outline-light border border-secondary-subtle rounded-3 p-3 w-100 text-start d-flex justify-content-between align-items-center text-dark" for="planLos" ' . $lightActiveStyles . '>
                                             <span class="fw-bold text-dark">Los toestel</span>
-                                            <span class="badge bg-secondary">Standaard (€' . $price . ',-)</span>
+                                            <span class="badge bg-secondary">Standaard (€' . $priceLabel . ',-)</span>
                                         </label>
                                     </div>
                                     <div>
@@ -212,21 +213,29 @@ class Phone
                                 </div>
                             </div>
 
+                            <div class="border rounded-4 bg-light p-3">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="fw-semibold text-dark">Maandprijs</span>
+                                    <span id="phoneTotalPrice" class="fw-bold text-primary fs-4">€' . $priceLabel . ' <span class="fs-6 fw-normal text-muted">/md</span></span>
+                                </div>
+                                <div class="text-muted small mt-1">Inclusief gekozen abonnement.</div>
+                            </div>
+
                             <div>
                                 <h4 class="mb-3 fs-5 fw-semibold text-dark">Bezorgoptie</h4>
                                 <div class="row g-2">
                                     <div class="col-6">
-                                        <input type="radio" class="btn-check" name="delivery" id="deliveryPostNL" value="postnl" autocomplete="off" checked>
+                                        <input type="radio" class="btn-check" name="delivery" id="deliveryPostNL" value="postnl" autocomplete="off" ' . ((($_SESSION['selected_delivery'] ?? 'postnl') === 'postnl') ? 'checked' : '') . '>
                                         <label class="btn btn-outline-light border border-secondary-subtle rounded-3 p-3 w-100 text-start d-flex justify-content-between align-items-center text-dark" for="deliveryPostNL" ' . $lightActiveStyles . '>
                                             <span class="fw-bold text-dark">PostNL</span>
-                                            <span class="text-muted small">Morgen in huis</span>
+                                            <span class="text-muted small">Bezorging aan huis</span>
                                         </label>
                                     </div>
                                     <div class="col-6">
-                                        <input type="radio" class="btn-check" name="delivery" id="deliveryDHL" value="dhl" autocomplete="off">
+                                        <input type="radio" class="btn-check" name="delivery" id="deliveryDHL" value="dhl" autocomplete="off" ' . ((($_SESSION['selected_delivery'] ?? 'postnl') === 'dhl') ? 'checked' : '') . '>
                                         <label class="btn btn-outline-light border border-secondary-subtle rounded-3 p-3 w-100 text-start d-flex justify-content-between align-items-center text-dark" for="deliveryDHL" ' . $lightActiveStyles . '>
                                             <span class="fw-bold text-dark">DHL</span>
-                                            <span class="text-muted small">Kies bezorgtijd</span>
+                                            <span class="text-muted small">Ophalen bij een ServicePoint</span>
                                         </label>
                                     </div>
                                 </div>
@@ -244,6 +253,24 @@ class Phone
                 </div>
             </form>
         </div>
+        <script>
+            (function () {
+                const form = document.getElementById("phoneSelectorForm");
+                const totalPriceEl = document.getElementById("phoneTotalPrice");
+                const planInputs = document.querySelectorAll("input[name=\"plan\"]");
+                const basePrice = parseFloat(form.dataset.basePrice) || 0;
+                const planSurcharge = parseFloat(form.dataset.planSurcharge) || 0;
+
+                function updatePrice() {
+                    const selectedPlan = document.querySelector("input[name=\"plan\"]:checked");
+                    const totalPrice = basePrice + (selectedPlan && selectedPlan.value === "kpn_abonnement" ? planSurcharge : 0);
+                    totalPriceEl.innerHTML = "€" + totalPrice.toFixed(2).replace(".", ",") + " <span class=\"fs-6 fw-normal text-muted\">/md</span>";
+                }
+
+                planInputs.forEach((input) => input.addEventListener("change", updatePrice));
+                updatePrice();
+            })();
+        </script>
         ';
     }
 }

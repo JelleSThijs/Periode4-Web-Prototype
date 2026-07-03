@@ -10,7 +10,7 @@
     --background-color: light-dark(#efefec, #333b3c);
     --navbar-height: 0px;
 
-    overscroll-behavior: none;
+    overscroll-behavior: auto none;
 }
 
 body {

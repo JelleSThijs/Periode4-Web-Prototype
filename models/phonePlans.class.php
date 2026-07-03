@@ -93,6 +93,7 @@ class PhonePlan
 
     // Render HTML Card
     public function renderSmall(): string {
+        $id         = $this->id;
         $brand      = $this->brand;
         $dataLabel  = $this->getDataLabel();
         $specsLabel = $this->getMinutesSmsLabel();
@@ -111,7 +112,7 @@ class PhonePlan
                     <div class="text-primary fw-bold fs-4 mb-2">€' . $price . ' <span class="fs-6 fw-normal text-muted">/md</span></div>
                     
                     <form action="classes/cart-add-plan.php" method="POST">
-                        <input type="hidden" name="plan_id" value="<?= $this->id ?>"> 
+                        <input type="hidden" name="plan_id" value="' . $id . '">
                         <button type="submit" class="btn btn-primary btn-sm w-100">
                             Voeg toe aan winkelwagen
                         </button>
