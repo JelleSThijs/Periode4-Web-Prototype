@@ -125,6 +125,14 @@ class Phone
                     <div>
                         <p class="text-muted small mb-1">' . $brand . '</p>
                         <h5 class="card-title fw-bold mb-2">' . $model . '</h5>
+                        <div class="mb-2">
+                            <i class="bi bi-star-fill text-warning"></i>
+                            <i class="bi bi-star-fill text-warning"></i>
+                            <i class="bi bi-star-fill text-warning"></i>
+                            <i class="bi bi-star-fill text-warning"></i>
+                            <i class="bi bi-star-fill text-warning"></i>
+                            <span>' . (rand(47, 49) / 10) . '/5 uit ' . rand(1000, 2000) . ' reviews</span>
+                        </div>
                         <p class="card-text text-muted small px-2">' . $description . '</p>
                     </div>
                     <div class="mt-3">

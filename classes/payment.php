@@ -1,8 +1,8 @@
 <?php
 session_start();
-require_once 'models/phone.class.php';
-require_once 'classes/controller.class.php';
-require_once 'models/phonePlans.class.php';
+require_once '../models/phone.class.php';
+require_once './controller.class.php';
+require_once '../models/phonePlans.class.php';
 
 function deliveryTitle(string $delivery): string
 {
@@ -25,8 +25,8 @@ if (empty($_SESSION['orders'])) {
 }
 
 $controller = new Controller();
-$phones = $controller->createPhonesFromJson('data/phones.json');
-$plans = $controller->createPhonePlansFromJson('data/phone_plans.json');
+$phones = $controller->createPhonesFromJson('../data/phones.json');
+$plans = $controller->createPhonePlansFromJson('../data/phone_plans.json');
 
 $delivery = $_POST['delivery_method'] ?? ($_SESSION['selected_delivery'] ?? 'postnl');
 if (!in_array($delivery, ['postnl', 'dhl'], true)) {
@@ -110,5 +110,5 @@ if (is_array($latestOrder) && isset($latestOrder['order_number'])) {
 
 unset($_SESSION['orders']);
 
-header('Location: profile.php');
+header('Location: ../profile.php');
 exit();
