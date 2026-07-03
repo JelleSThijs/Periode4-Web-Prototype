@@ -13,9 +13,15 @@
     <!-- Latest compiled JavaScript -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
+    <!-- load the font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
+
     <!-- Official bootstrap icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
 
+    <!-- Custom CSS -->
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -46,7 +52,7 @@
                                         <p class="card-text text-white">Uitgerust met de grensverleggende A19 Pro-chip, een volledig vernieuwd titanium design hives en geavanceerde Apple Intelligence-functies.</p>
                                         <div class="mt-3 p-2 rounded-3 bg-white bg-opacity-10 d-flex gap-2 align-items-stretch">
                                             <div class="d-flex align-items-center text-white fs-4 flex-shrink-0">
-                                                <i class="bi bi-person-circle"></i>
+                                                <img src="img/ThomasApple.png" alt="user avatar" class="rounded-circle" width="48px" height="48px">
                                             </div>
                                             <div class="d-flex flex-column gap-1 flex-grow-1">
                                                 <div class="d-flex align-items-center gap-2 text-white small flex-wrap">
@@ -57,7 +63,9 @@
                                                     <i class="bi bi-star-fill text-warning"></i>
                                                     <span>4,9/5 uit 1.842 reviews</span>
                                                 </div>
-                                                <p class="mb-0 text-white small fst-italic">"De camera en het scherm zijn echt next level. Snelste iPhone die ik ooit heb gehad."</p>
+                                                <div class="d-flex h-25">
+                                                    <p class="mb-0 text-white small fst-italic">"De camera en het scherm zijn echt next level. Snelste iPhone die ik ooit heb gehad."</p>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
@@ -85,7 +93,7 @@
                                         <p class="card-text text-white">Ervaar ongekende prestaties met de allernieuwste processor en een revolutionair camerasysteem boordevol AI-functies.</p>
                                         <div class="mt-3 p-2 rounded-3 bg-white bg-opacity-10 d-flex gap-2 align-items-stretch">
                                             <div class="d-flex align-items-center text-white fs-4 flex-shrink-0">
-                                                <i class="bi bi-person-circle"></i>
+                                                <img src="img/ThomasAndroid.png" alt="user avatar" class="rounded-circle" width="48px" height="48px">
                                             </div>
                                             <div class="d-flex flex-column gap-1 flex-grow-1">
                                                 <div class="d-flex align-items-center gap-2 text-white small flex-wrap">
@@ -96,7 +104,7 @@
                                                     <i class="bi bi-star-half text-warning"></i>
                                                     <span>4,7/5 uit 1.206 reviews</span>
                                                 </div>
-                                                <p class="mb-0 text-white small fst-italic">"De prestaties zijn supersoepel en de batterij houdt moeiteloos de hele dag vol."</p>
+                                                    <p class="mb-0 text-white small fst-italic">"De prestaties zijn supersoepel en de batterij houdt moeiteloos de hele dag vol."</p>
                                             </div>
                                         </div>
                                     </div>
@@ -124,7 +132,7 @@
                                         <p class="card-text text-white">De puurste Android-ervaring met de slimste assistent en ongeëvenaarde nachtfotografie van studiokwaliteit.</p>
                                         <div class="mt-3 p-2 rounded-3 bg-white bg-opacity-10 d-flex gap-2 align-items-stretch">
                                             <div class="d-flex align-items-center text-white fs-4 flex-shrink-0">
-                                                <i class="bi bi-person-circle"></i>
+                                                <img src="img/ThomasAndroid.png" alt="user avatar" class="rounded-circle" width="48px" height="48px">
                                             </div>
                                             <div class="d-flex flex-column gap-1 flex-grow-1">
                                                 <div class="d-flex align-items-center gap-2 text-white small flex-wrap">
@@ -135,7 +143,9 @@
                                                     <i class="bi bi-star-fill text-warning"></i>
                                                     <span>4,9/5 uit 978 reviews</span>
                                                 </div>
-                                                <p class="mb-0 text-white small fst-italic">"De foto's worden haarscherp en Android voelt eindelijk echt slim aan."</p>
+                                                <div class="d-flex h-25">
+                                                    <p class="mb-0 text-white small fst-italic">"De foto's worden haarscherp en Android voelt eindelijk echt slim aan."</p>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
@@ -164,7 +174,7 @@
                                         <p class="card-text text-white">Verleg je grenzen met supersnel 150W laden en een vloeiend 120Hz display voor de ultieme gaming-ervaring.</p>
                                         <div class="mt-3 p-2 rounded-3 bg-white bg-opacity-10 d-flex gap-2 align-items-stretch">
                                             <div class="d-flex align-items-center text-white fs-4 flex-shrink-0">
-                                                <i class="bi bi-person-circle"></i>
+                                                <img src="img/ThomasAndroid.png" alt="user avatar" class="rounded-circle" width="48px" height="48px">
                                             </div>
                                             <div class="d-flex flex-column gap-1 flex-grow-1">
                                                 <div class="d-flex align-items-center gap-2 text-white small flex-wrap">
@@ -175,7 +185,9 @@
                                                     <i class="bi bi-star-fill text-warning"></i>
                                                     <span>4,8/5 uit 1.054 reviews</span>
                                                 </div>
-                                                <p class="mb-0 text-white small fst-italic">"Laadt ongelooflijk snel en voelt super premium in de hand."</p>
+                                                <div class="d-flex h-25">
+                                                    <p class="mb-0 text-white small fst-italic">"Laadt ongelooflijk snel en voelt super premium in de hand."</p>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>

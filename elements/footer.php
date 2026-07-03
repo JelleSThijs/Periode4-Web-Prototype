@@ -37,9 +37,9 @@
                 <h6 class="fw-bold text-dark mb-3">Klantenservice & Info</h6>
                 <ul class="list-unstyled small d-grid gap-2">
                     <li><a href="customerService.php" class="text-muted text-decoration-none-hover">Veelgestelde vragen</a></li>
-                    <li><a href="privacy.php" class="text-muted text-decoration-none-hover">Privacybeleid</a></li>
-                    <li><a href="voorwaarden.php" class="text-muted text-decoration-none-hover">Algemene Voorwaarden</a></li>
-                    <li><a href="cookies.php" class="text-muted text-decoration-none-hover">Cookie-instellingen</a></li>
+                    <li><a href="#" class="text-muted text-decoration-none-hover">Privacybeleid</a></li>
+                    <li><a href="#" class="text-muted text-decoration-none-hover">Algemene Voorwaarden</a></li>
+                    <li><a href="#" class="text-muted text-decoration-none-hover">Cookie-instellingen</a></li>
                 </ul>
             </div>
         </div>

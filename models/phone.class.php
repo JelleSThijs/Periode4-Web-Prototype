@@ -131,7 +131,7 @@ class Phone
                             <i class="bi bi-star-fill text-warning"></i>
                             <i class="bi bi-star-fill text-warning"></i>
                             <i class="bi bi-star-fill text-warning"></i>
-                            <span>' . (rand(47, 49) / 10) . '/5 uit ' . rand(1000, 2000) . ' reviews</span>
+                            <span>' . (rand(48, 49) / 10) . '/5 uit ' . rand(1000, 2000) . ' reviews</span>
                         </div>
                         <p class="card-text text-muted small px-2">' . $description . '</p>
                     </div>

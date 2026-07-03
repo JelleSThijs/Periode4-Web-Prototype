@@ -1,3 +1,8 @@
+<?php
+$searchQuery = $_GET['q'] ?? '';
+$brand = $_GET['b'] ?? '';
+?>
+
 <nav class="navbar navbar-expand-sm bg-white">
     <div class="container-fluid">
         <a class="navbar-brand" href="index.php">
@@ -29,7 +34,7 @@
                         <li><a class="dropdown-item" href="phonePlans.php?b=Simyo">Simyo</a></li>
                     </ul>
                 </li>
-                <li class="nav-item"><a class="nav-link" href="#">Klantenservice</a></li>
+                <li class="nav-item"><a class="nav-link" href="customerService.php">Klantenservice</a></li>
             </ul>
         </div>
 

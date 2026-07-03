@@ -80,11 +80,27 @@ function deliveryTitle(string $delivery): string
 <html lang="nl">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bezorging - TellYourPhone</title>
+    <meta charset="utf-8">
+    
+    <!-- Makes the page responsive on mobile devices -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Latest compiled and minified CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Latest compiled JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- load the font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
+
+    <!-- Official bootstrap icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+    <!-- Custom CSS -->
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -124,7 +140,7 @@ function deliveryTitle(string $delivery): string
         <div class="row g-4">
             <div class="col-lg-8">
                 <div class="bg-white rounded-4 shadow-sm p-4 p-lg-5">
-                    <form method="POST" action="classes/payment.php" id="checkoutForm" novalidate>
+                    <form method="POST" action="classes/payment.class.php" id="checkoutForm" novalidate>
                         <div id="checkoutCarousel" class="carousel slide" data-bs-ride="false" data-bs-touch="false" data-bs-interval="false">
                             <div class="carousel-inner">
                                 <div class="carousel-item active">

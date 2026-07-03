@@ -2,15 +2,18 @@
     height: 100%;
     margin: 0;
     padding: 0;
-    /* color-scheme: light dark; */
 
     /* kleuren */
-    --content-color: light-dark(#333b3c, #efefec);
-    --midle-color: light-dark(#333b3c, #efefec);
-    --background-color: light-dark(#efefec, #333b3c);
+    --content-color: #333b3c;
+    --midle-color: #333b3c;
+    --background-color: #efefec;
     --navbar-height: 0px;
 
     overscroll-behavior: auto none;
+}
+
+* {
+    font-family: 'Lato', sans-serif;
 }
 
 body {
