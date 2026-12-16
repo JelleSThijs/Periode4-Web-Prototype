@@ -52,7 +52,7 @@
                                         <p class="card-text text-white">Uitgerust met de grensverleggende A19 Pro-chip, een volledig vernieuwd titanium design hives en geavanceerde Apple Intelligence-functies.</p>
                                         <div class="mt-3 p-2 rounded-3 bg-white bg-opacity-10 d-flex gap-2 align-items-stretch">
                                             <div class="d-flex align-items-center text-white fs-4 flex-shrink-0">
-                                                <img src="img/ThomasApple.png" alt="user avatar" class="rounded-circle" width="48px" height="48px">
+                                                <img src="" alt="user avatar" class="rounded-circle" width="48px" height="48px">
                                             </div>
                                             <div class="d-flex flex-column gap-1 flex-grow-1">
                                                 <div class="d-flex align-items-center gap-2 text-white small flex-wrap">
@@ -93,7 +93,7 @@
                                         <p class="card-text text-white">Ervaar ongekende prestaties met de allernieuwste processor en een revolutionair camerasysteem boordevol AI-functies.</p>
                                         <div class="mt-3 p-2 rounded-3 bg-white bg-opacity-10 d-flex gap-2 align-items-stretch">
                                             <div class="d-flex align-items-center text-white fs-4 flex-shrink-0">
-                                                <img src="img/ThomasAndroid.png" alt="user avatar" class="rounded-circle" width="48px" height="48px">
+                                                <img src="" alt="user avatar" class="rounded-circle" width="48px" height="48px">
                                             </div>
                                             <div class="d-flex flex-column gap-1 flex-grow-1">
                                                 <div class="d-flex align-items-center gap-2 text-white small flex-wrap">
@@ -132,7 +132,7 @@
                                         <p class="card-text text-white">De puurste Android-ervaring met de slimste assistent en ongeëvenaarde nachtfotografie van studiokwaliteit.</p>
                                         <div class="mt-3 p-2 rounded-3 bg-white bg-opacity-10 d-flex gap-2 align-items-stretch">
                                             <div class="d-flex align-items-center text-white fs-4 flex-shrink-0">
-                                                <img src="img/ThomasAndroid.png" alt="user avatar" class="rounded-circle" width="48px" height="48px">
+                                                <img src="" alt="user avatar" class="rounded-circle" width="48px" height="48px">
                                             </div>
                                             <div class="d-flex flex-column gap-1 flex-grow-1">
                                                 <div class="d-flex align-items-center gap-2 text-white small flex-wrap">
@@ -174,7 +174,7 @@
                                         <p class="card-text text-white">Verleg je grenzen met supersnel 150W laden en een vloeiend 120Hz display voor de ultieme gaming-ervaring.</p>
                                         <div class="mt-3 p-2 rounded-3 bg-white bg-opacity-10 d-flex gap-2 align-items-stretch">
                                             <div class="d-flex align-items-center text-white fs-4 flex-shrink-0">
-                                                <img src="img/ThomasAndroid.png" alt="user avatar" class="rounded-circle" width="48px" height="48px">
+                                                <img src="" alt="user avatar" class="rounded-circle" width="48px" height="48px">
                                             </div>
                                             <div class="d-flex flex-column gap-1 flex-grow-1">
                                                 <div class="d-flex align-items-center gap-2 text-white small flex-wrap">
